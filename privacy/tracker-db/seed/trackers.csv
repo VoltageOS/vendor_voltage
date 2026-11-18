@@ -1,0 +1,23 @@
+name,owner,source
+Google Ads,Google LLC,voltageos-curated
+Google Analytics,Google LLC,voltageos-curated
+Google Tag Manager,Google LLC,voltageos-curated
+Google IMA,Google LLC,voltageos-curated
+Firebase Analytics,Google LLC,voltageos-curated
+Firebase Crashlytics,Google LLC,voltageos-curated
+Firebase Cloud Messaging,Google LLC,voltageos-curated
+Meta Graph,Meta Platforms Inc.,voltageos-curated
+Meta Audience Network,Meta Platforms Inc.,voltageos-curated
+Facebook Connect,Meta Platforms Inc.,voltageos-curated
+AppsFlyer,AppsFlyer Ltd.,voltageos-curated
+Adjust,Adjust GmbH,voltageos-curated
+Branch,Branch Metrics Inc.,voltageos-curated
+Kochava,Kochava Inc.,voltageos-curated
+Amplitude,Amplitude Inc.,voltageos-curated
+Mixpanel,Mixpanel Inc.,voltageos-curated
+Segment,Twilio Inc.,voltageos-curated
+OneSignal,OneSignal Inc.,voltageos-curated
+Sentry,Functional Software Inc.,voltageos-curated
+Bugsnag,SmartBear Software,voltageos-curated
+FingerprintJS,FingerprintJS Inc.,voltageos-curated
+Cloudflare CDN,Cloudflare Inc.,voltageos-curated

@@ -70,6 +70,23 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 PRODUCT_COPY_FILES += \
     vendor/voltage/config/permissions/backup.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/backup.xml
 
+# Tracker shield signature table
+TRACKER_DB_VIOLATIONS := $(shell python3 vendor/voltage/privacy/tools/gen_tracker_db.py --check 2>&1 >/dev/null)
+ifneq ($(strip $(TRACKER_DB_VIOLATIONS)),)
+$(error Tracker shield database: $(TRACKER_DB_VIOLATIONS))
+endif
+PRODUCT_COPY_FILES += \
+    vendor/voltage/privacy/tracker-db/trackers.sqlite:$(TARGET_COPY_OUT_SYSTEM)/etc/tracker-shield/trackers.sqlite
+
+# Flat host table the resolver matches against; must match the signature table above
+TRACKER_HOST_VIOLATIONS := $(shell python3 vendor/voltage/privacy/tools/gen_host_table.py --check \
+    vendor/voltage/privacy/tracker-db/trackers.sqlite 2>&1 >/dev/null)
+ifneq ($(strip $(TRACKER_HOST_VIOLATIONS)),)
+$(error Tracker shield host table: $(TRACKER_HOST_VIOLATIONS))
+endif
+PRODUCT_COPY_FILES += \
+    vendor/voltage/privacy/tracker-db/hosts.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/tracker-resolver/hosts.txt
+
 # Enable blur
 TARGET_ENABLE_BLUR ?= true
 ifeq ($(TARGET_ENABLE_BLUR),true)

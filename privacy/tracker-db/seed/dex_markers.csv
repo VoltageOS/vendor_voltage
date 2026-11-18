@@ -1,0 +1,24 @@
+prefix,tracker,source
+Lcom/google/android/gms/ads/,Google Ads,voltageos-curated
+Lcom/google/ads/,Google Ads,voltageos-curated
+Lcom/google/android/gms/analytics/,Google Analytics,voltageos-curated
+Lcom/google/firebase/analytics/,Firebase Analytics,voltageos-curated
+Lcom/google/firebase/crashlytics/,Firebase Crashlytics,voltageos-curated
+Lcom/google/firebase/messaging/,Firebase Cloud Messaging,voltageos-curated
+Lcom/google/android/gms/tagmanager/,Google Tag Manager,voltageos-curated
+Lgraphql/GraphQLFragment;,Meta Graph,voltageos-curated
+Lcom/facebook/GraphRequest;,Meta Graph,voltageos-curated
+Lcom/facebook/ads/,Meta Audience Network,voltageos-curated
+Lcom/facebook/appevents/,Facebook Connect,voltageos-curated
+Lcom/facebook/login/,Facebook Connect,voltageos-curated
+Lcom/appsflyer/,AppsFlyer,voltageos-curated
+Lcom/adjust/sdk/,Adjust,voltageos-curated
+Lio/branch/,Branch,voltageos-curated
+Lcom/kochava/,Kochava,voltageos-curated
+Lcom/amplitude/api/,Amplitude,voltageos-curated
+Lcom/mixpanel/android/,Mixpanel,voltageos-curated
+Lcom/segment/analytics/,Segment,voltageos-curated
+Lcom/onesignal/,OneSignal,voltageos-curated
+Lio/sentry/,Sentry,voltageos-curated
+Lcom/bugsnag/android/,Bugsnag,voltageos-curated
+Lcom/fingerprintjs/,FingerprintJS,voltageos-curated

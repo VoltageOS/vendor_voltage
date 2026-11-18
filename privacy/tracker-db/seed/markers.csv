@@ -1,0 +1,15 @@
+kind,value,tracker,source
+META_DATA,com.google.android.gms.ads.APPLICATION_ID,Google Ads,voltageos-curated
+META_DATA,com.google.ads.APPLICATION_ID,Google Ads,voltageos-curated
+META_DATA,com.facebook.sdk.ApplicationId,Meta Graph,voltageos-curated
+META_DATA,com.facebook.sdk.AdvertiserIDCollectionEnabled,Meta Audience Network,voltageos-curated
+META_DATA,io.branch.sdk.BranchKey,Branch,voltageos-curated
+COMPONENT_PREFIX,com.google.android.gms.ads.,Google Ads,voltageos-curated
+COMPONENT_PREFIX,com.facebook.ads.,Meta Audience Network,voltageos-curated
+COMPONENT_PREFIX,com.appsflyer.,AppsFlyer,voltageos-curated
+COMPONENT_PREFIX,com.adjust.sdk.,Adjust,voltageos-curated
+COMPONENT_PREFIX,io.branch.referral.,Branch,voltageos-curated
+COMPONENT_PREFIX,com.amplitude.api.,Amplitude,voltageos-curated
+COMPONENT_PREFIX,com.mixpanel.android.,Mixpanel,voltageos-curated
+COMPONENT_PREFIX,io.sentry.,Sentry,voltageos-curated
+COMPONENT_PREFIX,com.kochava.,Kochava,voltageos-curated

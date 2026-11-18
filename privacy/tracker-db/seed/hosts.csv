@@ -1,0 +1,27 @@
+host,match_type,categories,tracker,source
+doubleclick.net,SUFFIX,ADVERTISING|ANALYTICS,Google Ads,voltageos-curated
+googlesyndication.com,SUFFIX,ADVERTISING,Google Ads,voltageos-curated
+googleadservices.com,SUFFIX,ADVERTISING,Google Ads,voltageos-curated
+googletagservices.com,SUFFIX,ADVERTISING,Google Ads,voltageos-curated
+googletagmanager.com,SUFFIX,ANALYTICS,Google Tag Manager,voltageos-curated
+google-analytics.com,SUFFIX,ANALYTICS,Google Analytics,voltageos-curated
+app-measurement.com,SUFFIX,ANALYTICS,Firebase Analytics,voltageos-curated
+firebaselogging.googleapis.com,EXACT,ANALYTICS,Firebase Analytics,voltageos-curated
+imasdk.googleapis.com,EXACT,ADVERTISING,Google IMA,voltageos-curated
+crashlytics.com,SUFFIX,CRASH,Firebase Crashlytics,voltageos-curated
+fcm.googleapis.com,EXACT,PUSH,Firebase Cloud Messaging,voltageos-curated
+graph.facebook.com,EXACT,SOCIAL,Meta Graph,voltageos-curated
+graph.instagram.com,EXACT,SOCIAL,Meta Graph,voltageos-curated
+connect.facebook.net,SUFFIX,ANALYTICS|SOCIAL,Facebook Connect,voltageos-curated
+appsflyer.com,SUFFIX,ANALYTICS|ADVERTISING,AppsFlyer,voltageos-curated
+adjust.com,SUFFIX,ANALYTICS|ADVERTISING,Adjust,voltageos-curated
+branch.io,SUFFIX,ANALYTICS|ADVERTISING,Branch,voltageos-curated
+kochava.com,SUFFIX,ANALYTICS|ADVERTISING,Kochava,voltageos-curated
+amplitude.com,SUFFIX,ANALYTICS,Amplitude,voltageos-curated
+mixpanel.com,SUFFIX,ANALYTICS,Mixpanel,voltageos-curated
+segment.io,SUFFIX,ANALYTICS,Segment,voltageos-curated
+onesignal.com,SUFFIX,PUSH,OneSignal,voltageos-curated
+sentry.io,SUFFIX,CRASH,Sentry,voltageos-curated
+bugsnag.com,SUFFIX,CRASH,Bugsnag,voltageos-curated
+fpjs.io,SUFFIX,FINGERPRINT,FingerprintJS,voltageos-curated
+cdnjs.cloudflare.com,EXACT,CDN,Cloudflare CDN,voltageos-curated
