@@ -18,21 +18,16 @@ VOLTAGEVERSION := 6.4
 VOLTAGE_BUILD_TYPE ?= UNOFFICIAL
 VOLTAGE_GPG_KEY :=
 VOLTAGE_GPG_UID :=
-VOLTAGE_DATE_YEAR := $(shell date -u +%Y)
-VOLTAGE_DATE_MONTH := $(shell date -u +%m)
-VOLTAGE_DATE_DAY := $(shell date -u +%d)
-VOLTAGE_DATE_HOUR := $(shell date -u +%H)
-VOLTAGE_DATE_MINUTE := $(shell date -u +%M)
-VOLTAGE_BUILD_DATE := $(VOLTAGE_DATE_YEAR)$(VOLTAGE_DATE_MONTH)$(VOLTAGE_DATE_DAY)-$(VOLTAGE_DATE_HOUR)$(VOLTAGE_DATE_MINUTE)
+VOLTAGE_BUILD_DATE := $(shell date -u +%Y%m%d)
 TARGET_PRODUCT_SHORT := $(subst voltage_,,$(VOLTAGE_BUILD))
 
 ifeq ($(VOLTAGE_BUILD_TYPE), OFFICIAL)
 
-  DEVICES_TEMP_FILE := $(shell mktemp)
+  DEVICES_TEMP_FILE := $(OUT_DIR)/.voltage_devices.$(VOLTAGE_BUILD).list
 
-  $(shell /usr/bin/curl -sLk --connect-timeout 10 https://raw.githubusercontent.com/VoltageOS/vendor_voltage/17/voltage.devices -o $(DEVICES_TEMP_FILE))
+  $(shell mkdir -p $(OUT_DIR); rm -f $(DEVICES_TEMP_FILE); /usr/bin/curl -sLk --connect-timeout 10 https://raw.githubusercontent.com/VoltageOS/vendor_voltage/17/voltage.devices -o $(DEVICES_TEMP_FILE))
 
-  ifeq ($(shell stat -c %s $(DEVICES_TEMP_FILE) 2>/dev/null), 0)
+  ifneq ($(shell test -s $(DEVICES_TEMP_FILE) && echo ok),ok)
     $(error Failed to download the official devices list. Please check your network connection.)
   endif
 
@@ -87,7 +82,8 @@ ifeq ($(VOLTAGE_BUILD_TYPE), OFFICIAL)
 
 endif
 
-VOLTAGE_VERSION := $(VOLTAGEVERSION)-$(VOLTAGE_BUILD)-$(VOLTAGE_BUILD_DATE)-$(VOLTAGE_BUILD_TYPE)
+VOLTAGE_VERSION_STEM := $(VOLTAGEVERSION)-$(VOLTAGE_BUILD)
+VOLTAGE_VERSION := $(VOLTAGE_VERSION_STEM)-$(VOLTAGE_BUILD_DATE)-$(VOLTAGE_BUILD_TYPE)
 VOLTAGE_MOD_VERSION :=$(ANDROID_VERSION)-$(VOLTAGEVERSION)
 VOLTAGE_DISPLAY_VERSION := VoltageOS-$(VOLTAGEVERSION)-$(VOLTAGE_BUILD_TYPE)
 VOLTAGE_DISPLAY_BUILDTYPE := $(VOLTAGE_BUILD_TYPE)

@@ -16,7 +16,7 @@
 # -----------------------------------------------------------------
 # VOLTAGE OTA update package
 
-VOLTAGE_TARGET_PACKAGE := $(PRODUCT_OUT)/voltage-$(VOLTAGE_VERSION).zip
+VOLTAGE_TARGET_PACKAGE_STEM := $(PRODUCT_OUT)/voltage-$(VOLTAGE_VERSION_STEM)
 
 SHA256 := prebuilts/build-tools/path/$(HOST_PREBUILT_TAG)/sha256sum
 
@@ -29,39 +29,39 @@ CL_RST="\\033[0m"
 
 .PHONY: bacon
 bacon: $(DEFAULT_GOAL) $(INTERNAL_OTA_PACKAGE_TARGET)
-	$(hide) ln -f $(INTERNAL_OTA_PACKAGE_TARGET) $(VOLTAGE_TARGET_PACKAGE)
-	$(hide) $(SHA256) $(VOLTAGE_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(VOLTAGE_TARGET_PACKAGE).sha256sum
-
-	$(hide) { \
+	$(hide) pkg=$(VOLTAGE_TARGET_PACKAGE_STEM)-$$(date -u +%Y%m%d-%H%M)-$(VOLTAGE_BUILD_TYPE).zip; \
+	ln -f $(INTERNAL_OTA_PACKAGE_TARGET) $$pkg && \
+	$(SHA256) $$pkg | sed "s|$(PRODUCT_OUT)/||" > $$pkg.sha256sum && \
+	{ \
 		echo -e "\n${CL_BLD}${CL_GRN}[================= ${CL_YLW}⚡ VoltageOS Build Complete ⚡${CL_GRN} =================]${CL_RST}\n"; \
 		echo -e "${CL_BLD}${CL_GRN}▶ Device      :${CL_CYN} $(TARGET_DEVICE)${CL_RST}"; \
-		echo -e "${CL_BLD}${CL_GRN}▶ Output File :${CL_CYN} $(VOLTAGE_TARGET_PACKAGE)${CL_RST}"; \
-		echo -e "${CL_BLD}${CL_GRN}▶ SHA256      :${CL_CYN} `cut -d' ' -f1 $(VOLTAGE_TARGET_PACKAGE).sha256sum`${CL_RST}"; \
-		echo -e "${CL_BLD}${CL_GRN}▶ File Size   :${CL_CYN} `du -sh $(VOLTAGE_TARGET_PACKAGE) | awk '{print $$1}'`${CL_RST}"; \
+		echo -e "${CL_BLD}${CL_GRN}▶ Output File :${CL_CYN} $$pkg${CL_RST}"; \
+		echo -e "${CL_BLD}${CL_GRN}▶ SHA256      :${CL_CYN} `cut -d' ' -f1 $$pkg.sha256sum`${CL_RST}"; \
+		echo -e "${CL_BLD}${CL_GRN}▶ File Size   :${CL_CYN} `du -sh $$pkg | awk '{print $$1}'`${CL_RST}"; \
 		echo -e "${CL_BLD}${CL_GRN}▶ Build Date  :${CL_CYN} `grep ro.voltage.build.date $(PRODUCT_OUT)/system/build.prop | cut -d'=' -f2-`${CL_RST}"; \
 		if [ "$(VOLTAGE_BUILD_TYPE)" = "OFFICIAL" ]; then \
 			echo -e "${CL_BLD}${CL_GRN}✔ Official build detected – generating OTA JSON...${CL_RST}"; \
-			./vendor/voltage/build/tools/createjson.sh $(TARGET_DEVICE) $(PRODUCT_OUT) voltage-$(VOLTAGE_VERSION).zip; \
+			./vendor/voltage/build/tools/createjson.sh $(TARGET_DEVICE) $(PRODUCT_OUT) $$(basename $$pkg); \
 		else \
 			echo -e "${CL_BLD}${CL_RED}⚠ Unofficial build – skipping OTA JSON creation.${CL_RST}"; \
 		fi; \
 		echo -e "\n${CL_BLD}${CL_GRN}[===============================================================]${CL_RST}\n"; \
 	}
 
-VOLTAGE_FASTBOOT_PACKAGE := $(PRODUCT_OUT)/voltage-$(VOLTAGE_VERSION)-img.zip
+VOLTAGE_FASTBOOT_PACKAGE_STEM := $(PRODUCT_OUT)/voltage-$(VOLTAGE_VERSION_STEM)
 
 .PHONY: fastbootpkg
 fastbootpkg: $(INTERNAL_UPDATE_PACKAGE_TARGET)
-	$(hide) ln -f $(INTERNAL_UPDATE_PACKAGE_TARGET) $(VOLTAGE_FASTBOOT_PACKAGE)
-	$(hide) $(SHA256) $(VOLTAGE_FASTBOOT_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(VOLTAGE_FASTBOOT_PACKAGE).sha256sum
-
-	$(hide) { \
+	$(hide) pkg=$(VOLTAGE_FASTBOOT_PACKAGE_STEM)-$$(date -u +%Y%m%d-%H%M)-$(VOLTAGE_BUILD_TYPE)-img.zip; \
+	ln -f $(INTERNAL_UPDATE_PACKAGE_TARGET) $$pkg && \
+	$(SHA256) $$pkg | sed "s|$(PRODUCT_OUT)/||" > $$pkg.sha256sum && \
+	{ \
 		echo -e "\n${CL_BLD}${CL_GRN}[============= ${CL_YLW}⚡ VoltageOS Fastboot Package Complete ⚡${CL_GRN} =============]${CL_RST}\n"; \
 		echo -e "${CL_BLD}${CL_GRN}▶ Device      :${CL_CYN} $(TARGET_DEVICE)${CL_RST}"; \
 		echo -e "${CL_BLD}${CL_GRN}▶ Build Type  :${CL_CYN} $(TARGET_BUILD_VARIANT)${CL_RST}"; \
-		echo -e "${CL_BLD}${CL_GRN}▶ Output File :${CL_CYN} $(VOLTAGE_FASTBOOT_PACKAGE)${CL_RST}"; \
-		echo -e "${CL_BLD}${CL_GRN}▶ SHA256      :${CL_CYN} `cut -d' ' -f1 $(VOLTAGE_FASTBOOT_PACKAGE).sha256sum`${CL_RST}"; \
-		echo -e "${CL_BLD}${CL_GRN}▶ File Size   :${CL_CYN} `du -sh $(VOLTAGE_FASTBOOT_PACKAGE) | awk '{print $$1}'`${CL_RST}"; \
+		echo -e "${CL_BLD}${CL_GRN}▶ Output File :${CL_CYN} $$pkg${CL_RST}"; \
+		echo -e "${CL_BLD}${CL_GRN}▶ SHA256      :${CL_CYN} `cut -d' ' -f1 $$pkg.sha256sum`${CL_RST}"; \
+		echo -e "${CL_BLD}${CL_GRN}▶ File Size   :${CL_CYN} `du -sh $$pkg | awk '{print $$1}'`${CL_RST}"; \
 		echo -e "${CL_BLD}${CL_GRN}▶ Build Date  :${CL_CYN} `grep ro.voltage.build.date $(PRODUCT_OUT)/system/build.prop | cut -d'=' -f2-`${CL_RST}"; \
 		echo -e "\n${CL_BLD}${CL_GRN}[===============================================================]${CL_RST}\n"; \
 	}
